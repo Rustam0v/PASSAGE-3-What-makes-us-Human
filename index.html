@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>IELTS Academic Reading — What makes us human?</title>
+<style>
+
+:root{--bg:#f5f6f8;--panel:#fff;--text:#30343b;--muted:#68717c;--accent:#d71920;--line:#dfe2e7;--soft:#f7f8fa;--good:#eaf6ee;--goodline:#29965b;--bad:#fff0f0;--badline:#c83b43;--shadow:0 10px 30px #1822350b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg)}body:before{content:"";position:fixed;inset:0 auto 0 0;width:6px;background:linear-gradient(var(--accent) 0 67%,#858b94 67%);z-index:20}
+button,input{font:inherit}.topbar{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.brand{font-size:18px;font-weight:800;color:var(--accent);letter-spacing:-.4px}.theme{border:1px solid var(--line);border-radius:9px;padding:8px 13px;background:var(--soft);color:var(--text);cursor:pointer;font-size:13px;font-weight:700}
+.layout{max-width:1800px;margin:auto;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(470px,.98fr);height:calc(100vh - 60px);background:var(--panel);box-shadow:var(--shadow)}.passage,.questions{overflow-y:auto;min-width:0;padding:25px clamp(20px,2.2vw,36px) 38px;scrollbar-gutter:stable}.passage{border-right:1px solid var(--line)}.kicker{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.07em;text-transform:uppercase;margin:0 0 12px}.passage-title{font-size:23px;line-height:1.3;color:var(--accent);margin:0 0 9px;letter-spacing:-.35px}.subtitle{font-size:14px;color:var(--muted);font-style:italic;margin:0 0 17px}.instruction{font-size:12px;color:var(--muted);margin:0 0 14px}.passage-content{font-size:13px;line-height:1.82}.passage-content p{margin:0 0 15px}
+.timer{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:13px 15px;margin-bottom:16px}.timer-head{display:flex;align-items:center;justify-content:space-between}.timer h2{font-size:14px;margin:0}.optional{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.clock{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0 8px}.timer-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.timer-controls label{font-size:11px;color:var(--muted)}.timer input{width:50px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);text-align:center}
+.btn{border:0;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:750;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#e9ebef;color:#303640}.group{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:15px;margin:0 0 15px}.group h2{font-size:16px;margin:0 0 4px}.group .instruction{margin-bottom:12px}
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:9px}.completion-table{width:100%;border-collapse:collapse;font-size:12px}.completion-table th,.completion-table td{padding:10px 11px;border:1px solid var(--line);vertical-align:top;text-align:left}.completion-table th{background:var(--soft);font-weight:750}.completion-table td:first-child{width:24%;font-weight:700}.completion-table input{width:100%;min-width:95px;border:1px solid #aeb8c5;border-radius:5px;padding:6px 8px;background:var(--panel);color:var(--text)}
+.question{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin:8px 0}.qtitle{display:flex;gap:9px;align-items:flex-start;font-weight:650;line-height:1.5;margin-bottom:9px}.qnum{display:inline-flex;align-items:center;justify-content:center;flex:0 0 27px;height:25px;border-radius:8px;background:#fff0f1;color:var(--accent);font-size:12px;font-weight:800}.options{display:grid;gap:7px}.option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;background:var(--panel);font-size:12px;line-height:1.45}.option:hover{border-color:#d58b91}.option:has(input:checked){border-color:var(--accent);background:#fff5f5;box-shadow:inset 3px 0 var(--accent)}.option input{accent-color:var(--accent);margin:2px 0 0;flex:0 0 auto}.tf-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tf-options .option{align-items:center}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.actions .btn{padding:12px}.results{display:none;margin-top:15px;border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--panel)}.results.show{display:block}.results h3{font-size:15px;margin:0 0 5px}.results p{font-size:12px;color:var(--muted);margin:0 0 10px}.score{font-size:25px;font-weight:850;margin:2px 0 5px;color:var(--accent);font-variant-numeric:tabular-nums}.response-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.response-item{font-size:12px;background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px;display:flex;flex-direction:column;gap:3px}.response-item.is-correct{background:var(--good);border-color:var(--goodline);color:#174b2d}.response-item.is-incorrect{background:var(--bad);border-color:var(--badline);color:#70252a}.response-item .response-detail{color:inherit;opacity:.82}.response-item .justification{color:inherit}.response-item .justification p{color:inherit}.response-status{font-weight:800}.response-detail{font-size:11px;color:var(--muted)}.justification{margin-top:7px;border-top:1px solid var(--line);padding-top:6px;font-size:12px}.justification summary{color:var(--accent);font-weight:800;cursor:pointer}
+.highlight-toolbar{display:none;position:fixed;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);box-shadow:0 5px 20px #0002;border-radius:9px;padding:6px;gap:6px}.highlight-toolbar button{border:0;border-radius:6px;padding:7px 10px;font-size:11px;font-weight:750;cursor:pointer}.hl-yellow{background:#fff0a8;color:#382900}.hl-green{background:#bce8c9;color:#153d25}.highlight-yellow{background:#fff0a8!important;color:#382900!important;border-radius:3px;padding:0 1px}.highlight-green{background:#bce8c9!important;color:#153d25!important;border-radius:3px;padding:0 1px}.answer-evidence{background:#ffe58a!important;color:#302500!important;border-radius:3px;padding:1px 2px;box-shadow:0 0 0 2px #ffe58a;scroll-margin-top:90px}.answer-evidence-label{display:inline-flex;vertical-align:super;margin:0 3px 0 5px;padding:2px 6px;border-radius:6px;background:#d71920;color:#fff!important;font-size:10px;font-weight:850}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.dark{color-scheme:dark;--bg:#080a0d;--panel:#101318;--text:#edf0f4;--muted:#a0a8b4;--line:#2b3039;--soft:#171b21;--shadow:0 10px 35px #0007}body.dark .topbar{background:#0d1014}body.dark .secondary{background:#303640;color:#f2f4f7}body.dark .option:has(input:checked){background:#28191e;border-color:#ff5965}
+body.dark .response-item{background:#1a1e25;color:#edf0f4;border-color:#343b46}
+body.dark .response-item.is-correct{background:#173526;border-color:#3c9b68;color:#e4ffed}
+body.dark .response-item.is-incorrect{background:#3a2025;border-color:#d45a64;color:#fff0f1}
+body.dark .response-item .response-detail,body.dark .response-item .justification,body.dark .response-item .justification p{color:inherit}body.dark .highlight-yellow,body.dark .highlight-yellow *{background:#fff0a8!important;color:#332600!important}body.dark .highlight-green,body.dark .highlight-green *{background:#bce8c9!important;color:#153d25!important}body.dark .answer-evidence,body.dark .answer-evidence *{background:#ffe58a!important;color:#302500!important}
+.mobile-tabs{display:none}
+@media(max-width:900px){html,body{height:100%;overflow:hidden}.topbar{position:fixed;top:0;left:0;right:0;height:64px;padding:0 16px 0 22px}.layout{position:fixed;top:64px;bottom:78px;left:0;right:0;height:auto;display:block;overflow:hidden}.passage,.questions{position:absolute;inset:0;width:100%;height:100%;overflow-y:auto;padding:22px 18px 34px;display:none;border:0}.passage.mobile-active,.questions.mobile-active{display:block}.passage-content{font-size:15px;line-height:1.82}.mobile-tabs{position:fixed;display:grid;grid-template-columns:1fr 1fr;gap:8px;left:0;right:0;bottom:0;z-index:15;padding:8px 12px calc(8px + env(safe-area-inset-bottom));min-height:78px;background:var(--panel);border-top:1px solid var(--line)}.mobile-tab{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:58px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--text);font-weight:750;cursor:pointer}.mobile-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}.mobile-tab small{font-size:10px;font-weight:500}.actions{grid-template-columns:1fr}.response-list{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.brand{font-size:16px}.passage-title{font-size:25px}.tf-options{grid-template-columns:1fr}.response-list{grid-template-columns:1fr}.timer-controls{display:grid;grid-template-columns:auto minmax(42px,1fr) auto minmax(42px,1fr)}.timer-controls button{min-height:40px}}
+
+
+.word-bank-wrap{margin-top:13px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.word-bank-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:12px}
+.word-bank-heading span,.drag-hint{font-size:10px;color:var(--muted)}
+.word-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.word-option{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:grab;user-select:none;font-size:12px;transition:border-color .15s,opacity .15s,background .15s}
+.word-option b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 23px;height:23px;border-radius:6px;background:#fff0f1;color:var(--accent);font-size:12px}
+.word-option:hover,.word-option.selected{border-color:var(--accent);background:#fff5f5}
+.word-option:active{cursor:grabbing}
+.word-option.used{opacity:.35;cursor:not-allowed;border-style:dashed}
+.word-option.dragging{opacity:.45}
+.drop-slot{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;min-width:90px;min-height:31px;margin:2px 3px;padding:3px 8px;border:1.5px dashed #aeb8c5;border-radius:6px;background:var(--panel);color:var(--text);cursor:pointer;font-size:12px;font-weight:800;transition:background .15s,border-color .15s}
+.drop-slot .drop-placeholder{font-size:10px;font-weight:500;color:var(--muted)}
+.drop-slot.filled{border-style:solid;border-color:var(--accent);background:#fff5f5;color:var(--accent)}
+.drop-slot.drag-over{border-color:var(--accent);background:#ffe9eb;box-shadow:0 0 0 2px #d7192020}
+body.dark .word-option:hover,body.dark .word-option.selected,body.dark .drop-slot.filled{background:#28191e}
+body.dark .word-option b{background:#3a2025;color:#ff9ba2}
+.drag-hint{margin:9px 0 0}
+@media(max-width:560px){.word-bank{grid-template-columns:repeat(2,minmax(0,1fr))}.word-bank-heading{display:block}.word-bank-heading span{display:block;margin-top:3px}.drop-slot{min-width:78px}}
+
+
+/* Matching task: draggable sentence endings */
+.matching-task{display:grid;gap:18px}
+.ending-bank-wrap{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:16px}
+.ending-bank-wrap h3{margin:0 0 3px;font-size:15px}
+.matching-hint{margin:0 0 12px;color:var(--muted);font-size:12px}
+.ending-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ending-chip{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:grab;line-height:1.4;transition:border-color .15s,background .15s,opacity .15s}
+.ending-chip b{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:7px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--accent)}
+.ending-chip:active{cursor:grabbing}
+.ending-chip.dragging{opacity:.4}.ending-chip.selected{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
+.ending-chip.used{display:none}
+.match-question{padding:14px!important}
+.match-slot{width:100%;min-height:48px;margin-top:10px;padding:10px 13px;border:1.5px dashed #aeb5bf;border-radius:10px;background:var(--soft);color:var(--muted);text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
+.match-slot.drag-over{border:2px dashed var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.match-slot.filled{border-style:solid;border-color:var(--accent);background:var(--panel);color:var(--text)}
+.match-slot .placed-letter{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:7px;background:color-mix(in srgb,var(--accent) 11%,var(--panel));color:var(--accent);font-weight:800}
+.match-slot .remove-match{margin-left:auto;color:var(--muted);font-size:12px}
+.match-value{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+@media(max-width:650px){.ending-bank{grid-template-columns:1fr}.ending-bank-wrap{padding:12px}.ending-chip{padding:10px}}
+
+\n/* Matching interaction styles copied from the working AI passage */\n
+
+
+.word-bank-wrap{margin-top:13px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:9px}\n
+.word-bank-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:12px}\n
+.word-bank-heading span,.drag-hint{font-size:10px;color:var(--muted)}\n
+.word-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}\n
+.word-option{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:grab;user-select:none;font-size:12px;transition:border-color .15s,opacity .15s,background .15s}\n
+.word-option b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 23px;height:23px;border-radius:6px;background:#fff0f1;color:var(--accent);font-size:12px}\n
+.word-option:hover,.word-option.selected{border-color:var(--accent);background:#fff5f5}\n
+.word-option:active{cursor:grabbing}\n
+.word-option.used{opacity:.35;cursor:not-allowed;border-style:dashed}\n
+.word-option.dragging{opacity:.45}\n
+.drop-slot{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;min-width:90px;min-height:31px;margin:2px 3px;padding:3px 8px;border:1.5px dashed #aeb8c5;border-radius:6px;background:var(--panel);color:var(--text);cursor:pointer;font-size:12px;font-weight:800;transition:background .15s,border-color .15s}\n
+.drop-slot .drop-placeholder{font-size:10px;font-weight:500;color:var(--muted)}\n
+.drop-slot.filled{border-style:solid;border-color:var(--accent);background:#fff5f5;color:var(--accent)}\n
+.drop-slot.drag-over{border-color:var(--accent);background:#ffe9eb;box-shadow:0 0 0 2px #d7192020}\n
+body.dark .word-option:hover,body.dark .word-option.selected,body.dark .drop-slot.filled{background:#28191e}\n
+body.dark .word-option b{background:#3a2025;color:#ff9ba2}\n
+.drag-hint{margin:9px 0 0}\n.word-bank{grid-template-columns:repeat(2,minmax(0,1fr))}\n.word-bank-heading{display:block}\n.word-bank-heading span{display:block;margin-top:3px}\n.drop-slot{min-width:78px}\n.matching-questions{display:grid;gap:12px;margin-top:16px}.matching-questions .question{display:block}\n</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">IELTS Reading Practice</div><button class="theme" id="themeToggle" type="button">☾ Night mode</button></header>
+<main class="layout">
+<section class="passage mobile-active" id="passagePanel">
+<div class="kicker">Academic Reading · Passage 3</div>
+<h1 class="passage-title">WHAT MAKES US HUMAN?</h1>
+<p class="instruction">You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.</p>
+<div class="passage-content" id="passageText"><p data-paragraph="A">Michael Tomasello, co-director of the Max Planck Institute for Evolutionary Anthropology, investigates the differences between humans and other animals</p><p data-paragraph="B">Human beings do not like to think of themselves as animals. It is thus with decidedly mixed feelings that we regard the frequent reports that activities once thought to be uniquely human are also performed by other species: chimpanzees who make and use tools, parrots who arguably use language, ants who teach each other. Is there anything left?</p><p data-paragraph="C">You might think that human beings at least enjoy the advantage of being more generally intelligent than other animals. To assess this idea, my colleagues and I recently administered a set of nonverbal assessments – the equivalent of nonverbal IQ tests – to groups of adult chimpanzees and orang-utans (two of the great ape relatives of humans) and also to groups of two-year-old human children. As it turned out, the children did not do better on these tests overall. They performed about the same as the apes on the tests that measured how well they understood the physical world of space, quantities and causality. The children performed better only on other tests that measured social skills: social learning, communicating, and understanding and interpreting the intentions of others.</p><p data-paragraph="D">But such social gifts can, in fact, be all important. Imagine a child born alone on a desert island and somehow magically kept alive. What would this child’s cognitive skills look like as an adult – with no-one to teach the child, no-one to imitate, no pre-existing tools, no spoken or written language? The child would certainly possess basic skills for dealing with the physical world, but these would not be particularly impressive. The child would not invent by himself or herself English, or Arabic numerals, or metal knives, or money. These are the products of collective cognition – that is, they were created by human beings, in effect, collaborating and sharing ideas.</p><p data-paragraph="E">When you look at apes and children in situations requiring them to confer like this, a subtle but significant difference emerges. My colleagues and I found that children, but not chimpanzees, expect and even demand that others who have committed themselves to a joint activity should stay involved and not avoid their obligations. When children want to opt out of an activity, they recognize that they are members of a group – they know that they must, in their own way, ‘take leave’ and ask permission to withdraw. Humans structure their collaborative actions with joint goals and shared commitments to which they feel honour-bound.</p><p data-paragraph="F">Another subtle but crucial difference can be seen in communication. The great apes – chimpanzees, bonobos, gorillas and orang-utans – communicate almost exclusively for instrumental reasons, that is, for the express purpose of making others do what they want. Human infants, in addition to similar reasons of obtaining their wishes, gesture and talk in order to convey information to others – they want to be supportive. They also simply want to share their emotions and attitudes freely – as when an infant points out a passing bird to its mother and squeals with pleasure. This unprompted sharing of information and attitudes can be seen as a forerunner of adult gossip, which itself ensures that members of a group can pool their knowledge and know who is or is not behaving cooperatively.</p><p data-paragraph="G">The free sharing of knowledge also creates the possibility of teaching and learning, where adults impart information by telling and showing, and children trust and use this with confidence. Our nearest primate relatives do not teach and learn in this manner.</p><p data-paragraph="H">Finally, human infants, but not apes, often pretend things. This seemingly useless play activity is in fact a first baby step toward the creation of distinctively human social institutions. In social institutions, participants typically endow someone or something with special powers and obligations; they create positions like president or teacher which are not, of course, natural positions, but rather human constructs. Presidents and teachers operate with special powers and obligations because, and only because, we all believe that they have these powers, and we typically defer to them accordingly.</p><p data-paragraph="I">Human beings have developed to coordinate complex activities, to gossip and to playact together. It is because they are adapted for such cultural activities – and not because of their cleverness as individuals – that they have been able to do so many exceptionally complex and impressive things.</p><p data-paragraph="J">Of course, human beings are not cooperating angels; they also consult each other to do all kinds of awful deeds. But such deeds are not usually done to those inside their own group. Recent scientific models have demonstrated what politicians have long known: the best way to get people to collaborate and to think like a group is to identify an enemy and claim that ‘they’ threaten ‘us’. The remarkable human capacity for cooperation thus seems to have developed mainly for interactions within a particular group. Such group-mindedness is a major cause of strife and suffering in the world today. The solution – more easily said than done – is perhaps to find new ways to define and expand what we consider to be ‘our’ group.</p></div>
+</section>
+<section class="questions" id="questionPanel">
+<div class="timer"><div class="timer-head"><h2>Reading timer</h2><span class="optional">20 minutes suggested</span></div><div class="clock" id="clock">20:00</div><div class="timer-controls"><label for="minutes">Min</label><input id="minutes" max="180" min="0" type="number" value="20"/><label for="seconds">Sec</label><input id="seconds" max="59" min="0" type="number" value="0"/><button class="btn secondary" id="setTimer" type="button">Set</button><button class="btn primary" id="startTimer" type="button">Start</button><button class="btn secondary" id="pauseTimer" type="button">Pause</button><button class="btn secondary" id="resetTimer" type="button">Reset</button></div></div>
+
+
+
+
+<section class="group"><h2>Questions 27–31</h2><p class="instruction">Do the following statements agree with the claims of the writer in Reading Passage 3? Select YES if the statement agrees, NO if it contradicts, or NOT GIVEN if the passage does not say.</p><article class="question"><div class="qtitle"><span class="qnum">27</span><span>The evidence that animals can exhibit human-like behaviour makes many people uneasy.</span></div><div class="tf-options"><label class="option"><input name="q27" type="radio" value="YES"/>YES</label><label class="option"><input name="q27" type="radio" value="NO"/>NO</label><label class="option"><input name="q27" type="radio" value="NOT GIVEN"/>NOT GIVEN</label></div></article><article class="question"><div class="qtitle"><span class="qnum">28</span><span>Using very small groups of participants is the most successful format for testing intelligence.</span></div><div class="tf-options"><label class="option"><input name="q28" type="radio" value="YES"/>YES</label><label class="option"><input name="q28" type="radio" value="NO"/>NO</label><label class="option"><input name="q28" type="radio" value="NOT GIVEN"/>NOT GIVEN</label></div></article><article class="question"><div class="qtitle"><span class="qnum">29</span><span>Cognitive assessments suggest that human beings are the most intelligent of all the animals.</span></div><div class="tf-options"><label class="option"><input name="q29" type="radio" value="YES"/>YES</label><label class="option"><input name="q29" type="radio" value="NO"/>NO</label><label class="option"><input name="q29" type="radio" value="NOT GIVEN"/>NOT GIVEN</label></div></article><article class="question"><div class="qtitle"><span class="qnum">30</span><span>It is difficult to measure the intelligence of very young humans scientifically.</span></div><div class="tf-options"><label class="option"><input name="q30" type="radio" value="YES"/>YES</label><label class="option"><input name="q30" type="radio" value="NO"/>NO</label><label class="option"><input name="q30" type="radio" value="NOT GIVEN"/>NOT GIVEN</label></div></article><article class="question"><div class="qtitle"><span class="qnum">31</span><span>Chimpanzees and orang-utans were found to be less able to comprehend the physical world than human infants.</span></div><div class="tf-options"><label class="option"><input name="q31" type="radio" value="YES"/>YES</label><label class="option"><input name="q31" type="radio" value="NO"/>NO</label><label class="option"><input name="q31" type="radio" value="NOT GIVEN"/>NOT GIVEN</label></div></article></section><section class="group"><h2>Questions 32–36</h2><p class="instruction">Choose the correct letter, A, B, C or D.</p><article class="question"><div class="qtitle"><span class="qnum">32</span><span>According to the writer, what would most seriously affect the intellectual development of a child growing up on a desert island?</span></div><div class="options"><label class="option"><input name="q32" type="radio" value="A"/>A. the lack of artificial crates like money</label><label class="option"><input name="q32" type="radio" value="B"/>B. the absence of others to interact with</label><label class="option"><input name="q32" type="radio" value="C"/>C. the shortage of man-made tools</label><label class="option"><input name="q32" type="radio" value="D"/>D. the lack of adult protection</label></div></article><article class="question"><div class="qtitle"><span class="qnum">33</span><span>Scientific observation indicates that children are different from apes in that</span></div><div class="options"><label class="option"><input name="q33" type="radio" value="A"/>A. they feel a duty towards their group.</label><label class="option"><input name="q33" type="radio" value="B"/>B. they require others to join their group.</label><label class="option"><input name="q33" type="radio" value="C"/>C. they look to other group members for guidance.</label><label class="option"><input name="q33" type="radio" value="D"/>D. they refuse to recognise the right to leave their group.</label></div></article><article class="question"><div class="qtitle"><span class="qnum">34</span><span>According to the writer, what do apes mainly use communication for?</span></div><div class="options"><label class="option"><input name="q34" type="radio" value="A"/>A. to signal their intentions</label><label class="option"><input name="q34" type="radio" value="B"/>B. to establish stronger social bonds</label><label class="option"><input name="q34" type="radio" value="C"/>C. to get others to act in a certain way</label><label class="option"><input name="q34" type="radio" value="D"/>D. to warn other animals of immediate danger</label></div></article><article class="question"><div class="qtitle"><span class="qnum">35</span><span>Why does the writer give the example of an infant pointing to a bird?</span></div><div class="options"><label class="option"><input name="q35" type="radio" value="A"/>A. to show the happy nature of human childhood</label><label class="option"><input name="q35" type="radio" value="B"/>B. to demonstrate the instinctive mother-child bond</label><label class="option"><input name="q35" type="radio" value="C"/>C. to indicate the development of compassion in humans</label><label class="option"><input name="q35" type="radio" value="D"/>D. to illustrate the early signs of a human social phenomenon</label></div></article><article class="question"><div class="qtitle"><span class="qnum">36</span><span>How does the writer regard gossip?</span></div><div class="options"><label class="option"><input name="q36" type="radio" value="A"/>A. as the basis of harmful rumours</label><label class="option"><input name="q36" type="radio" value="B"/>B. as the cause of adult disagreements</label><label class="option"><input name="q36" type="radio" value="C"/>C. as a device for proving one's own abilities</label><label class="option"><input name="q36" type="radio" value="D"/>D. as an aid to the creation of group cohesion</label></div></article></section><section class="group"><h2>Questions 37–40</h2><p class="instruction">Complete each sentence with the correct ending, A–G, below. Use each ending once.</p>
+<div class="word-bank-wrap">
+  <div class="word-bank-heading"><b>Available endings A–G</b><span>Drag each option into the correct question. Use each option once.</span></div>
+  <div class="word-bank" id="wordBank">
+    <div class="word-option" draggable="true" data-letter="A" tabindex="0" role="button" aria-label="Option A is the establishment of larger, more inclusive groups"><b>A</b><span>is the establishment of larger, more inclusive groups.</span></div>
+    <div class="word-option" draggable="true" data-letter="B" tabindex="0" role="button" aria-label="Option B causes disagreements among adults"><b>B</b><span>causes disagreements among adults.</span></div>
+    <div class="word-option" draggable="true" data-letter="C" tabindex="0" role="button" aria-label="Option C relies on the collective acceptance of authority"><b>C</b><span>relies on the collective acceptance of authority.</span></div>
+    <div class="word-option" draggable="true" data-letter="D" tabindex="0" role="button" aria-label="Option D is likely after investigation of childhood behaviour"><b>D</b><span>is likely after investigation of childhood behaviour.</span></div>
+    <div class="word-option" draggable="true" data-letter="E" tabindex="0" role="button" aria-label="Option E leads ultimately to the establishment of social roles"><b>E</b><span>leads ultimately to the establishment of social roles.</span></div>
+    <div class="word-option" draggable="true" data-letter="F" tabindex="0" role="button" aria-label="Option F results in an increase in a group's internal strength"><b>F</b><span>results in an increase in a group's internal strength.</span></div>
+    <div class="word-option" draggable="true" data-letter="G" tabindex="0" role="button" aria-label="Option G originates in early interactive patterns"><b>G</b><span>originates in early interactive patterns.</span></div>
+  </div>
+  <p class="drag-hint" id="dragHint">You can also tap an option, then tap a question. Tap a filled answer to remove it.</p>
+</div>
+<div class="matching-questions">
+  <article class="question"><div class="qtitle"><span class="qnum">37</span><span>The ability of children to pretend when they play</span></div><span class="drop-slot" data-q="37" role="button" tabindex="0" aria-label="Drop an option for question 37"><span class="drop-placeholder">Drop here</span></span></article>
+  <article class="question"><div class="qtitle"><span class="qnum">38</span><span>Society’s creation of positions such as president or teacher</span></div><span class="drop-slot" data-q="38" role="button" tabindex="0" aria-label="Drop an option for question 38"><span class="drop-placeholder">Drop here</span></span></article>
+  <article class="question"><div class="qtitle"><span class="qnum">39</span><span>The designation of a common enemy</span></div><span class="drop-slot" data-q="39" role="button" tabindex="0" aria-label="Drop an option for question 39"><span class="drop-placeholder">Drop here</span></span></article>
+  <article class="question"><div class="qtitle"><span class="qnum">40</span><span>One way to potentially reduce world conflict</span></div><span class="drop-slot" data-q="40" role="button" tabindex="0" aria-label="Drop an option for question 40"><span class="drop-placeholder">Drop here</span></span></article>
+</div>
+</section><div class="actions"><button class="btn primary" id="submit" type="button">Check answers</button><button class="btn secondary" id="resetTest" type="button">Reset test</button></div><section aria-live="polite" class="results" id="results"></section>
+</section></main>
+<nav class="mobile-tabs"><button class="mobile-tab active" id="showPassage" type="button">Passage<small>Read the text</small></button><button class="mobile-tab" id="showQuestions" type="button">Questions<small>Answer 27–40</small></button></nav>
+<div class="highlight-toolbar" id="highlightToolbar"><button class="hl-yellow" id="yellowHighlight" type="button">Yellow highlight</button><button class="hl-green" id="greenHighlight" type="button">Green highlight</button></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const answers={27:'YES',28:'NOT GIVEN',29:'NO',30:'NOT GIVEN',31:'NO',32:'B',33:'A',34:'C',35:'D',36:'D',37:'E',38:'C',39:'F',40:'A'};
+const explanations={
+27:'The writer says that reports of animals performing activities once thought uniquely human are regarded with “decidedly mixed feelings”. This indicates unease.',
+28:'The writer describes the assessments and their participants but does not claim that very small groups are the most successful testing format.',
+29:'The children did not outperform the apes overall; they did better only on tests of social skills. The claim that humans are the most intelligent is therefore contradicted.',
+30:'The passage describes nonverbal assessments given to two-year-old children but does not say that measuring their intelligence scientifically is difficult.',
+31:'The children and apes performed about the same on tests of the physical world. The statement is contradicted.',
+32:'The child would lack other people to teach, imitate and collaborate with. The absence of social interaction would most seriously limit intellectual development.',
+33:'Children expect people who have committed to a joint activity to remain involved and fulfil their obligations.',
+34:'The writer says apes communicate mainly for instrumental reasons: to make others do what they want.',
+35:'The infant’s gesture is an example of sharing information and attitudes, a precursor to gossip and other social behaviour.',
+36:'Gossip allows group members to pool knowledge and monitor whether others are behaving cooperatively, supporting group cohesion.',
+37:'Pretend play is described as an early step towards the creation of human social institutions and roles.',
+38:'Positions such as president or teacher carry powers and obligations because people collectively believe in and accept them.',
+39:'Identifying a common enemy encourages people to collaborate and think as a group, strengthening internal group solidarity.',
+40:'The writer suggests reducing conflict by finding ways to define and expand the group of people considered “us”.'
+};
+let initial=1200,remaining=1200,timer=null,savedRange=null;
+function renderClock(){$('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function stopTimer(){if(timer)clearInterval(timer);timer=null}
+function setTimer(){stopTimer();remaining=Math.max(0,Math.min(10800,(+$('minutes').value||0)*60+(+$('seconds').value||0)));initial=remaining;renderClock();$('clock').style.color=''}
+$('setTimer').onclick=setTimer;
+$('startTimer').onclick=()=>{if(timer||remaining<=0)return;timer=setInterval(()=>{remaining=Math.max(0,remaining-1);renderClock();if(!remaining){stopTimer();$('clock').style.color='var(--accent)'}},1000)};
+$('pauseTimer').onclick=stopTimer;
+$('resetTimer').onclick=()=>{stopTimer();remaining=initial;renderClock();$('clock').style.color=''};
+$('themeToggle').onclick=()=>{document.body.classList.toggle('dark');$('themeToggle').textContent=document.body.classList.contains('dark')?'☀ Light mode':'☾ Night mode'};
+function switchPanel(which){$('passagePanel').classList.toggle('mobile-active',which==='passage');$('questionPanel').classList.toggle('mobile-active',which==='questions');$('showPassage').classList.toggle('active',which==='passage');$('showQuestions').classList.toggle('active',which==='questions')}
+$('showPassage').onclick=()=>switchPanel('passage');$('showQuestions').onclick=()=>switchPanel('questions');
+const passage=$('passageText'),toolbar=$('highlightToolbar');
+function saveSelection(){let sel=window.getSelection();if(sel&&!sel.isCollapsed&&passage.contains(sel.anchorNode)&&passage.contains(sel.focusNode)){savedRange=sel.getRangeAt(0).cloneRange();toolbar.style.display='flex'}}
+passage.addEventListener('mouseup',saveSelection);passage.addEventListener('touchend',()=>setTimeout(saveSelection,80));
+function applyHighlight(cls){if(!savedRange)return;let range=savedRange.cloneRange(),nodes=[],walker=document.createTreeWalker(range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer:range.commonAncestorContainer.parentNode,NodeFilter.SHOW_TEXT);while(walker.nextNode()){let n=walker.currentNode;if(range.intersectsNode(n))nodes.push(n)}nodes.forEach(n=>{let start=n===range.startContainer?range.startOffset:0,end=n===range.endContainer?range.endOffset:n.nodeValue.length;if(end<=start)return;let selectedNode=n.splitText(start);selectedNode.splitText(end-start);let mark=document.createElement('span');mark.className=cls;selectedNode.parentNode.insertBefore(mark,selectedNode);mark.appendChild(selectedNode)});window.getSelection()?.removeAllRanges();savedRange=null;toolbar.style.display='none'}
+$('yellowHighlight').onclick=()=>applyHighlight('highlight-yellow');$('greenHighlight').onclick=()=>applyHighlight('highlight-green');
+passage.addEventListener('click',e=>{let m=e.target.closest('.highlight-yellow,.highlight-green');if(m){let p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()}});
+
+// Questions 37–40: matching task. Function copied from the working AI passage.
+let selectedLetter=null,dragLetter=null;
+const optionNodes=[...document.querySelectorAll('.word-option')];
+const slots=[...document.querySelectorAll('.drop-slot')];
+function currentSlot(letter){return slots.find(s=>s.dataset.answer===letter)}
+function refreshWordBank(){
+  optionNodes.forEach(node=>{
+    const used=!!currentSlot(node.dataset.letter);
+    node.classList.toggle('used',used);
+    node.setAttribute('aria-disabled',used?'true':'false');
+    node.draggable=!used;
+    node.classList.toggle('selected',selectedLetter===node.dataset.letter);
+  });
+  slots.forEach(slot=>{
+    const letter=slot.dataset.answer;
+    slot.classList.toggle('filled',!!letter);
+    slot.innerHTML=letter?'<b>'+letter+'</b>': '<span class="drop-placeholder">Drop here</span>';
+    slot.setAttribute('aria-label',letter?'Question '+slot.dataset.q+', option '+letter+'. Tap to remove.':'Drop an option for question '+slot.dataset.q);
+  });
+}
+function assignOption(slot,letter){
+  if(!slot||!letter)return;
+  const occupied=currentSlot(letter);
+  if(occupied&&occupied!==slot)delete occupied.dataset.answer;
+  if(slot.dataset.answer===letter)delete slot.dataset.answer;
+  else slot.dataset.answer=letter;
+  selectedLetter=null;
+  refreshWordBank();
+}
+optionNodes.forEach(node=>{
+  node.addEventListener('dragstart',e=>{
+    if(node.classList.contains('used')){e.preventDefault();return}
+    dragLetter=node.dataset.letter;
+    node.classList.add('dragging');
+    e.dataTransfer.setData('text/plain',dragLetter);
+    e.dataTransfer.effectAllowed='move';
+  });
+  node.addEventListener('dragend',()=>{node.classList.remove('dragging');dragLetter=null;slots.forEach(s=>s.classList.remove('drag-over'))});
+  node.addEventListener('click',()=>{
+    if(node.classList.contains('used'))return;
+    selectedLetter=selectedLetter===node.dataset.letter?null:node.dataset.letter;
+    refreshWordBank();
+  });
+  node.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ')&&!node.classList.contains('used')){e.preventDefault();node.click()}
+  });
+});
+slots.forEach(slot=>{
+  slot.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';slot.classList.add('drag-over')});
+  slot.addEventListener('dragleave',()=>slot.classList.remove('drag-over'));
+  slot.addEventListener('drop',e=>{e.preventDefault();slot.classList.remove('drag-over');assignOption(slot,e.dataTransfer.getData('text/plain')||dragLetter)});
+  slot.addEventListener('click',()=>{
+    if(selectedLetter){assignOption(slot,selectedLetter)}
+    else if(slot.dataset.answer){delete slot.dataset.answer;refreshWordBank()}
+  });
+  slot.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ')&&selectedLetter){e.preventDefault();assignOption(slot,selectedLetter)}
+    else if((e.key==='Backspace'||e.key==='Delete')&&slot.dataset.answer){delete slot.dataset.answer;refreshWordBank()}
+  });
+});
+refreshWordBank();
+
+
+
+const evidence={
+27:{p:'B',q:'decidedly mixed feelings'},
+28:{p:'C',q:'nonverbal assessments',note:'NOT GIVEN — the passage does not say that small groups are the most successful testing format.'},
+29:{p:'C',q:'the children did not do better on these tests overall'},
+30:{p:'C',q:'nonverbal IQ tests',note:'NOT GIVEN — the passage does not say that assessing very young children is difficult.'},
+31:{p:'C',q:'They performed about the same as the apes on the tests that measured how well they understood the physical world'},
+32:{p:'D',q:'no-one to teach the child, no-one to imitate'},
+33:{p:'E',q:'expect and even demand that others who have committed themselves to a joint activity should stay involved and not avoid their obligations'},
+34:{p:'F',q:'for the express purpose of making others do what they want'},
+35:{p:'F',q:'an infant points out a passing bird to its mother and squeals with pleasure'},
+36:{p:'F',q:'pool their knowledge and know who is or is not behaving cooperatively'},
+37:{p:'H',q:'a first baby step toward the creation of distinctively human social institutions'},
+38:{p:'H',q:'we all believe that they have these powers'},
+39:{p:'J',q:'identify an enemy and claim that ‘they’ threaten ‘us’'},
+40:{p:'J',q:'find new ways to define and expand what we consider to be ‘our’ group'}
+};
+function findTextRange(root,phrase){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];let full='';
+  while(walker.nextNode()){const n=walker.currentNode;nodes.push({node:n,start:full.length,end:full.length+n.nodeValue.length});full+=n.nodeValue}
+  const at=full.indexOf(phrase);if(at<0)return null;
+  const finish=at+phrase.length;
+  const a=nodes.find(x=>at>=x.start&&at<x.end),b=nodes.find(x=>finish>x.start&&finish<=x.end);
+  if(!a||!b)return null;
+  const range=document.createRange();range.setStart(a.node,at-a.start);range.setEnd(b.node,finish-b.start);return range;
+}
+function clearEvidence(){
+  passage.querySelectorAll('.answer-evidence-label').forEach(label=>label.remove());
+  passage.querySelectorAll('mark.answer-evidence').forEach(mark=>{
+    const parent=mark.parentNode;while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);mark.remove();parent.normalize();
+  });
+}
+function markEvidence(){
+  clearEvidence();let marked=0;
+  Object.entries(evidence).forEach(([num,ev])=>{
+    const para=passage.querySelector('p[data-paragraph="'+ev.p+'"]');if(!para)return;
+    const range=findTextRange(para,ev.q);if(!range){console.warn('Evidence text not found for Q'+num);return}
+    const mark=document.createElement('mark');mark.className='answer-evidence';
+    try{
+      range.surroundContents(mark);
+      const label=document.createElement('span');label.className='answer-evidence-label';
+      label.textContent=ev.note?'Q'+num+' · NOT GIVEN':'Q'+num;
+      if(ev.note)label.title=ev.note;
+      mark.parentNode.insertBefore(label,mark.nextSibling);marked++;
+    }catch(e){console.warn('Evidence marking failed for Q'+num,e)}
+  });
+  return marked;
+}
+
+function showResults(items,score,total){const r=$('results');r.replaceChildren();const h=document.createElement('h3');h.textContent='Your results';const sc=document.createElement('div');sc.className='score';sc.textContent=score+' / '+total+' ('+Math.round(score/total*100)+'%)';const p=document.createElement('p');p.textContent='Review your responses and open each justification to see why the answer is supported by the passage.';const list=document.createElement('div');list.className='response-list';items.forEach(it=>{const card=document.createElement('div');card.className='response-item '+(it.ok?'is-correct':'is-incorrect');const title=document.createElement('strong');title.textContent='Question '+it.q;const status=document.createElement('span');status.className='response-status';status.textContent=it.ok?'✓ Correct':'✕ Incorrect';const detail=document.createElement('div');detail.className='response-detail';detail.textContent='Your answer: '+(it.answer||'—')+' · Correct answer: '+it.correct;const d=document.createElement('details');d.className='justification';const sum=document.createElement('summary');sum.textContent='Justification';const why=document.createElement('p');why.textContent=it.why;d.append(sum,why);card.append(title,status,detail,d);list.append(card)});r.append(h,sc,p,list);r.classList.add('show')}
+$('submit').addEventListener('click',()=>{
+  try{
+    const items=[];let score=0;
+    for(let q=27;q<=40;q++){
+      let got='';
+      if(q>=37){const el=document.querySelector('.drop-slot[data-q="'+q+'"]');got=el?el.dataset.answer||'':''}
+      else{const selected=document.querySelector('input[name="q'+q+'"]:checked');got=selected?selected.value:''}
+      const ok=got===answers[q];if(ok)score++;
+      items.push({q,answer:got,correct:answers[q],ok,why:explanations[q]});
+    }
+    showResults(items,score,14);
+    const marked=markEvidence();
+    const note=document.createElement('p');note.className='instruction';
+    note.textContent='Passage references are highlighted and labelled Q27–Q40 ('+marked+' of 14 locations marked). Q28 and Q30 are NOT GIVEN; their labels point to the relevant context, not supporting evidence.';
+    $('results').insertBefore(note,$('results').querySelector('.response-list'));
+    $('results').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){console.error(e);$('results').classList.add('show');$('results').textContent='There was a problem checking the answers. Please reload the page and try again.'}
+});
+$('resetTest').onclick=()=>{if(!confirm('Reset all answers, highlights, timer and results?'))return;document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('.drop-slot').forEach(slot=>delete slot.dataset.answer);refreshWordBank();clearEvidence();passage.querySelectorAll('.highlight-yellow,.highlight-green').forEach(m=>{let p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()});$('results').classList.remove('show');$('results').replaceChildren();stopTimer();remaining=initial;renderClock();$('clock').style.color='';switchPanel('passage')};
+renderClock();
+renderMatching();
+})();
+</script>
+</body>
+</html>
